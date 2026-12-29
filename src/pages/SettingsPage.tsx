@@ -1,4 +1,5 @@
-import { Scroll, signal, Text, View } from "nsh";
+import { platform } from "process";
+import { host, Scroll, signal, Text, View } from "nsh";
 import { Button, Input } from "nsh/base";
 import { homeScopeLabel, useHomeSourcePicker } from "../components/HomeSources";
 import {
@@ -76,7 +77,9 @@ export function SettingsPage() {
       >
         <View style={{ paddingHorizontal: 10, paddingVertical: 8, gap: 2 }}>
           <Text style={{ fontSize: 18, fontWeight: "700", color: palette().inkStrong }}>设置</Text>
-          <Text style={{ fontSize: 11, color: palette().inkMuted }}>HGhub Windows 桌面端</Text>
+          <Text style={{ fontSize: 11, color: palette().inkMuted }}>
+            {(host.params?.platform ?? platform) === "macos" ? "HGhub macOS 桌面端" : "HGhub Windows 桌面端"}
+          </Text>
         </View>
 
         <Each of={SECTIONS} key={(s) => s.id}>
@@ -192,7 +195,10 @@ export function SettingsPage() {
             </SettingsRow>
           </SettingsGroup>
 
-          <SettingsGroup title="Windows 桌面窗口行为" subtitle="专为桌面使用习惯定制">
+          <SettingsGroup
+            title={(host.params?.platform ?? platform) === "macos" ? "macOS 桌面窗口行为" : "Windows 桌面窗口行为"}
+            subtitle="专为桌面使用习惯定制"
+          >
             <SettingsRow
               icon="layers"
               title="启动后默认打开"

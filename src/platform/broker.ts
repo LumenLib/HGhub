@@ -1,11 +1,14 @@
-import { spawn, type ChildProcess } from "process";
+import { platform, spawn, type ChildProcess } from "process";
 import { cleanup } from "nsh";
 
 type Fault = { code: string; message: string };
 type Reply = { id: number } & ({ ok: true; data: unknown } | { ok: false; error: Fault });
 type Pending = { resolve: (value: any) => void; reject: (error: unknown) => void };
 
-const executable = "asset:/@hghub/hghub-broker.exe";
+const executable =
+  platform === "windows"
+    ? "asset:/@hghub/hghub-broker.exe"
+    : "asset:/@hghub/hghub-broker";
 const pending = new Map<number, Pending>();
 let nextId = 0;
 let child: ChildProcess | undefined;

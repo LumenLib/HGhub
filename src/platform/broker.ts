@@ -31,7 +31,11 @@ export function startBroker() {
   try {
     session = spawn(executable, [], { stdin: "pipe" });
   } catch (error) {
-    unavailable = new Error("无法启动插件服务，请完整解压免安装包。" + String(error));
+    unavailable = new Error(
+      (platform === "macos"
+        ? "无法启动插件服务，请检查应用包是否完整。"
+        : "无法启动插件服务，请完整解压免安装包。") + String(error)
+    );
     return;
   }
   child = session;

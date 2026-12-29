@@ -101,7 +101,7 @@ export function TitleBar() {
       {/* Center: Draggable TitleBar Empty Region */}
       <View style={{ flex: 1, height: 58 }} desktop={{ windowDrag: true }} />
 
-      {/* Right: Search + Theme Toggle + 我的 + Windows Custom Caption Controls */}
+      {/* Right: Search + Theme Toggle + 我的 + Platform Caption Controls */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {/* Search keeps the title-bar pill but opens a dedicated page before any query. */}
         <Button

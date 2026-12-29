@@ -124,7 +124,7 @@ function HGhubShell() {
         backgroundColor: palette().bgVoid,
       }}
     >
-      {/* Integrated Custom Windows 11 Title Bar + Navigation */}
+      {/* Integrated Title Bar + Navigation */}
       <If when={!playerFullscreen() && !miniPlayerMode()}><TitleBar /></If>
 
       {/* Main Content Area */}

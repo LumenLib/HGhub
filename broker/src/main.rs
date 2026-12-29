@@ -16,6 +16,8 @@ use tokio::{sync::Semaphore, task::JoinSet};
 mod desktop;
 #[cfg(target_os = "macos")]
 mod macos;
+#[cfg(target_os = "macos")]
+mod macos_login;
 #[cfg(target_os = "linux")]
 mod linux_probe;
 #[cfg(any(windows, target_os = "macos"))]
@@ -102,6 +104,11 @@ impl Host {
         let manager = PluginManager::open(root.join("hpp"))?;
         #[cfg(windows)]
         let manager = match windows_login::WindowsLogin::detect() {
+            Some(provider) => manager.with_web_login(Arc::new(provider)),
+            None => manager,
+        };
+        #[cfg(target_os = "macos")]
+        let manager = match macos_login::MacosLogin::detect() {
             Some(provider) => manager.with_web_login(Arc::new(provider)),
             None => manager,
         };
